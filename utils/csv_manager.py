@@ -420,6 +420,14 @@ class CSVManager:
         else:
             execution_path = self._format_execution_path(nodes_called_json)
         
+        # Sanitize error message to prevent encoding issues with weird characters
+        if error_message:
+            try:
+                # Force basic ASCII compatibility, replacing problematic chars
+                error_message = str(error_message).encode('ascii', 'replace').decode('ascii')
+            except Exception:
+                error_message = "Encoding error in error message"
+
         row = [
             test_id, query_id, query_name, query_text, query_answer,
             correct_answer_expected, plan_json, result_status, actual_status,
